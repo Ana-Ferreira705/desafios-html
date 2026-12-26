@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 02 - Contador</title>
+</head>
+
+<body>
+    <h1>Contador</h1>
+
+    <p id="valor">Valor atual: 0</p>
+
+    <label for="passo">Passo:</label>
+    <input type="number" id="passo" value="1" min="1">
+
+    <button id="btn-diminuir">- Diminuir</button>
+    <button id="btn-aumentar">+ Aumentar</button>
+    <button id="btn-zerar">Zerar</button>
+
+    <p id="aviso"></p>
+    <p id="cliques">Cliques: 0</p>
+
+    <script>
+        let valor = 0;
+        let totalCliques = 0;
+        const MIN = 0;
+        const MAX = 10;
+
+        const inputPasso = document.getElementById('passo');
+        const elValor = document.getElementById('valor');
+        const elAviso = document.getElementById('aviso');
+        const elCliques = document.getElementById('cliques');
+
+        function obterPasso() {
+            const passo = Number(inputPasso.value);
+            if (!Number.isFinite(passo) || passo < 1) {
+                return 1;
+            }
+            return Math.floor(passo);
+        }
+
+        function render(avisoTexto = '') {
+            elValor.textContent = `Valor atual: ${valor}`;
+            elAviso.textContent = avisoTexto;
+            elCliques.textContent = `Cliques: ${totalCliques}`;
+        }
+
+        document.getElementById('btn-diminuir').addEventListener('click', () => {
+            totalCliques++;
+            const passo = obterPasso();
+
+            if (valor === MIN) {
+                render(`Limite mínimo atingido (${MIN}).`);
+                return;
+            }
+
+            valor = Math.max(MIN, valor - passo);
+            render(valor === MIN ? `Limite mínimo atingido (${MIN}).` : '');
+        });
+
+        document.getElementById('btn-aumentar').addEventListener('click', () => {
+            totalCliques++;
+            const passo = obterPasso();
+
+            if (valor === MAX) {
+                render(`Limite máximo atingido (${MAX}).`);
+                return;
+            }
+
+            valor = Math.min(MAX, valor + passo);
+            render(valor === MAX ? `Limite máximo atingido (${MAX}).` : '');
+        });
+
+        document.getElementById('btn-zerar').addEventListener('click', () => {
+            totalCliques++;
+            valor = 0;
+            render();
+        });
+
+        render();
+    </script>
+</body>
+
+</html>

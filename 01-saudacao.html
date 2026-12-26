@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 01 - Saudação</title>
+</head>
+
+<body>
+    <h1>Saudação</h1>
+
+    <label for="nome">Seu nome:</label>
+    <input type="text" id="nome" placeholder="Digite seu nome">
+    <button id="btn">Saudar</button>
+
+    <p id="mensagem"></p>
+
+    <script>
+        const inputNome = document.getElementById('nome');
+        const botao = document.getElementById('btn');
+        const mensagem = document.getElementById('mensagem');
+
+        function obterSaudacaoPorHorario() {
+            const hora = new Date().getHours();
+            if (hora < 12) return 'Bom dia';
+            if (hora < 18) return 'Boa tarde';
+            return 'Boa noite';
+        }
+
+        function saudar() {
+            const nome = inputNome.value.trim();
+
+            if (nome === '') {
+                mensagem.textContent = 'Digite seu nome primeiro.';
+                return;
+            }
+
+            const periodo = obterSaudacaoPorHorario();
+            mensagem.textContent = `${periodo}, ${nome}! Seja bem-vinda ao sistema.`;
+        }
+
+        botao.addEventListener('click', saudar);
+
+        inputNome.addEventListener('keydown', (evento) => {
+            if (evento.key === 'Enter') {
+                saudar();
+            }
+        });
+    </script>
+</body>
+
+</html>
